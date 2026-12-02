@@ -214,7 +214,7 @@ flag support_sse
         them anyway; every other architecture has no SSE to offer and ignores
         this flag, rather than failing to compile the sources.
 
-    default:     False
+    default:     True
     manual:      True
 
 flag support_s2n_bignum
@@ -227,6 +227,8 @@ flag support_s2n_bignum
 
 flag integer-gmp
     description: Whether or not to use GMP for some functions
+
+    default:     True
     manual:      True
 
 flag support_deepseq
@@ -471,7 +473,7 @@ library
         Crypto.Random.SysDRG
         Crypto.Random.SystemDRG
 
-    default-language: Haskell2010
+    default-language: GHC2024
     include-dirs:
         cbits cbits/ed25519 cbits/decaf/include cbits/decaf/p448
         cbits/argon2
@@ -1093,7 +1095,7 @@ test-suite test-crypton
 
     build-tool-depends: hspec-discover:hspec-discover
 
-    default-language: Haskell2010
+    default-language: GHC2024
     ghc-options:
         -Wall -fno-warn-orphans -fno-warn-missing-signatures -rtsopts
         -threaded "-with-rtsopts=-N2"
@@ -1107,7 +1109,7 @@ test-suite test-forkprocess-threaded
     type:             exitcode-stdio-1.0
     main-is:          ForkProcess.hs
     hs-source-dirs:   tests/forkprocess
-    default-language: Haskell2010
+    default-language: GHC2024
     ghc-options:
         -Wall -rtsopts -threaded "-with-rtsopts=-N1"
 
@@ -1124,7 +1126,7 @@ test-suite test-forkprocess-unthreaded
     type:             exitcode-stdio-1.0
     main-is:          ForkProcess.hs
     hs-source-dirs:   tests/forkprocess
-    default-language: Haskell2010
+    default-language: GHC2024
     ghc-options:      -Wall -rtsopts
 
     if os(windows)
@@ -1141,7 +1143,7 @@ benchmark bench-crypton
     main-is:          Bench.hs
     hs-source-dirs:   benchs
     other-modules:    Number.F2m
-    default-language: Haskell2010
+    default-language: GHC2024
     ghc-options:      -Wall -fno-warn-missing-signatures
     build-depends:
         base >=4.13 && <5,

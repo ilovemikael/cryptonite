@@ -90,7 +90,6 @@ instance Applicative CryptoFailable where
     pure a = CryptoPassed a
     (<*>) fm m = fm >>= \p -> m >>= \r2 -> return (p r2)
 instance Monad CryptoFailable where
-    return = pure
     (>>=) m1 m2 = do
         case m1 of
             CryptoPassed a -> m2 a
